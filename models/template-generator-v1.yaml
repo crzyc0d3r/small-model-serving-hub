@@ -1,0 +1,9 @@
+sie_id: template-generator-v1
+adapter_path: serving_hub.adapters.generator:TemplateGeneratorAdapter
+task: generate
+cost_mb: 0
+stands_in_for: Qwen/Qwen3-0.6B
+notes: >
+  Template response by default; routes to the real Anthropic API if
+  ANTHROPIC_API_KEY is set. See README for pointing this at a local GPU
+  model instead.

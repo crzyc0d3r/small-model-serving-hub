@@ -1,0 +1,8 @@
+sie_id: heuristic-ner-v1
+adapter_path: serving_hub.adapters.extractor:HeuristicNERAdapter
+task: extract
+cost_mb: 40
+stands_in_for: urchade/gliner_multi-v2.1
+notes: >
+  Regex/rule-based entity tagger. Swap adapter_path for a real zero-shot
+  NER wrapper (e.g. GLiNER) to use the actual checkpoint.

@@ -1,0 +1,8 @@
+sie_id: tfidf-reranker-v1
+adapter_path: serving_hub.adapters.reranker:TfidfRerankerAdapter
+task: score
+cost_mb: 90
+stands_in_for: cross-encoder/ms-marco-MiniLM-L-6-v2
+notes: >
+  TF-IDF cosine similarity reranker. Swap adapter_path for a real
+  cross-encoder wrapper to use the actual checkpoint.

@@ -1,0 +1,8 @@
+sie_id: hashing-encoder-v1
+adapter_path: serving_hub.adapters.encoder:HashingEncoderAdapter
+task: encode
+cost_mb: 90
+stands_in_for: sentence-transformers/all-MiniLM-L6-v2
+notes: >
+  Hashing-trick embedder (scikit-learn HashingVectorizer). Swap adapter_path
+  for a real sentence-transformers wrapper to use the actual checkpoint.
