@@ -1,9 +1,6 @@
-# Small Model Serving Hub
+# Serving multiple small models
 
-A single shared inference server that hosts several small, task-specific
-models behind **one process** — instead of one server (and one idle GPU)
-per model — with lazy loading, LRU eviction under a memory budget, and
-cost-aware dynamic batching in front of every endpoint.
+Serve several small models in one process. The server loads models on demand, evicts the least recently used model when memory runs short and batches requests by estimated cost.
 
 ## Why this matters
 
@@ -86,21 +83,7 @@ small-model-serving-hub/
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Client["ServingHubClient\n(encode / score / extract / generate)"] -->|HTTP POST| API["FastAPI server\n/v1/encode /v1/score /v1/extract /v1/generate"]
-    API --> Batcher["CostAwareBatcher\n(one per model_id)"]
-    Batcher -->|"flush: batch full OR timeout"| Registry["ModelRegistry\nlazy load + LRU eviction"]
-    Registry -->|cache miss: instantiate,\nevict LRU if over memory_budget_mb| Adapters
-    Registry -->|cache hit: reuse loaded adapter| Adapters
-
-    subgraph Adapters["Adapters (models/*.yaml catalog)"]
-        Enc["HashingEncoderAdapter"]
-        Rerank["TfidfRerankerAdapter"]
-        NER["HeuristicNERAdapter"]
-        Gen["TemplateGeneratorAdapter"]
-    end
-```
+![Serving multiple small models · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
